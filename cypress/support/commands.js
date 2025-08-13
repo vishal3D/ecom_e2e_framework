@@ -30,3 +30,20 @@ Cypress.Commands.add('submitFormDetails',()=>
         cy.get(".suggestions ul li a").click()
         cy.get(".btn-success").click()
 })
+
+Cypress.Commands.add("LoginAPI", () => {
+        
+    cy.request({
+        
+        method: 'POST',
+        url: 'https://rahulshettyacademy.com/api/ecom/auth/login',
+        body: {
+            "userEmail": "vishalbst68@gmail.com",
+            "userPassword": "Vishal@123"
+        }
+    }).then((response) => {
+        expect(response.status).to.eq(200)
+        expect(response.body.message).to.eq("Login Successfully")
+        Cypress.env('token', response.body.token)
+    })
+})
