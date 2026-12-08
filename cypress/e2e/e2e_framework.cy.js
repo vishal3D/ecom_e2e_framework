@@ -10,9 +10,8 @@ describe('End to End ecommerce Test', function () {
     })
     it('Submit Order', function () {
         const productName = this.data.productName
-        this.homepage.goTo(Cypress.env('url') + "/loginpagePractise/")
-        cy.log(this.data.username)
-        const productPage = this.homepage.login(this.data.username, this.data.password)
+        this.homepage.goTo("/loginpagePractise/")
+        const productPage = this.homepage.loginWithDemoAccount()
         productPage.pageValidation()
         productPage.getCardCount().should('have.length', 4)
         productPage.selectProduct(productName)
