@@ -4,9 +4,11 @@ class HomePage {
     goTo(url) {
         cy.visit(url)
     }
-    login(username, password) {
-        cy.get("#username").type(username)
-        cy.get("#password").type(password)
+    loginWithDemoAccount() {
+        cy.contains('form p', 'username is').find('b').should('have.length', 2).then(($hints) => {
+            cy.get('#username').type($hints.eq(0).text(), { log: false })
+            cy.get('#password').type($hints.eq(1).text(), { log: false, parseSpecialCharSequences: false })
+        })
         cy.contains("Sign In").click()
         return new ProductPage()
     }
